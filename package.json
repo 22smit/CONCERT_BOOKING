@@ -1,0 +1,30 @@
+{
+  "name": "concert-seat-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"node --watch server/index.ts\" \"npm run dev:client\"",
+    "dev:server": "node --watch server/index.ts",
+    "dev:client": "vite --config client/vite.config.ts client",
+    "build": "tsc --noEmit && tsc -p client/tsconfig.json --noEmit && vite build --config client/vite.config.ts client",
+    "start": "node server/index.ts",
+    "test": "node --test tests/booking.test.ts"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
